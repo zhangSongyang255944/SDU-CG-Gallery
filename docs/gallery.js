@@ -1,6 +1,7 @@
 const featured = projects.find(project => project.featuredPhotos);
 const detail = document.querySelector('#detail');
 const player = document.querySelector('#player');
+const chapters = document.querySelector('#chapters');
 const album = document.querySelector('#album');
 const about = document.querySelector('#about');
 const sceneImage = document.querySelector('.feature-image img');
@@ -186,12 +187,36 @@ function setMetadata(container, project) {
   container.querySelector('.members').textContent = project.members.join('　');
 }
 
+function playDemo() {
+  player.play().catch(() => { /* 浏览器限制自动播放时，可使用原生播放键。 */ });
+}
+
+function setChapters(items = []) {
+  chapters.hidden = items.length === 0;
+  const placeholder = new Option('视频章节', '');
+  placeholder.disabled = true;
+  chapters.replaceChildren(placeholder);
+  for (const [time, title] of items) {
+    const [minutes, seconds] = time.split(':').map(Number);
+    chapters.add(new Option(time + '　' + title, minutes * 60 + seconds));
+  }
+  chapters.selectedIndex = 0;
+}
+
+chapters.onchange = () => {
+  player.currentTime = Number(chapters.value);
+  chapters.selectedIndex = 0;
+  detail.scrollTop = 0;
+  playDemo();
+};
+
 function openProject(project) {
   stopPreview();
   const name = displayName(project);
   document.querySelector('#detail-name').textContent = name;
   document.querySelector('#detail-subject').textContent = project.name ? project.title : project.title.slice(name.length);
   setMetadata(detail, project);
+  setChapters(project.chapters);
   document.querySelector('#description').textContent = project.description;
   const repo = document.querySelector('#detail-repo');
   repo.hidden = !project.repo;
@@ -206,7 +231,7 @@ function openProject(project) {
   player.setAttribute('aria-label', project.title + '完整演示');
   detail.showModal();
   detail.scrollTop = 0;
-  player.play().catch(() => { /* 浏览器限制自动播放时，可使用原生播放键。 */ });
+  playDemo();
 }
 
 player.onerror = () => {
@@ -298,6 +323,7 @@ function pendingProject(project) {
 const cards = new Map();
 for (const project of projects) {
   const item = project.id ? projectCard(project) : pendingProject(project);
+  item.id = 'group-' + project.group;
   item.dataset.category = project.category;
   item.dataset.group = project.group;
   cards.set(project, item);

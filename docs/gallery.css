@@ -222,8 +222,11 @@ h2 { font-size: 26px; letter-spacing: .02em; line-height: 1.4; }
 .layouts .icon { font-size: 23px; }
 .layouts [aria-pressed="true"] { color: var(--gold); }
 #projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(20px, 1.8vw, 32px); }
-.project { position: relative; container-type: inline-size; }
+.project { position: relative; container-type: inline-size; scroll-margin-top: 20px; }
 .project-open { width: 100%; text-align: left; display: block; border-radius: 12px; }
+[data-layout="grid"] .project-open { height: 100%; display: grid; grid-template-rows: auto 1fr; }
+[data-layout="grid"] .project-text { display: flex; flex-direction: column; }
+[data-layout="grid"] .topic { flex-grow: 1; }
 .poster {
   display: block;
   border-radius: 12px;
@@ -271,6 +274,12 @@ h2 { font-size: 26px; letter-spacing: .02em; line-height: 1.4; }
 .pending { grid-column: 1/-1; font-size: 14px; color: var(--muted); gap: 20px; border-top: 1px solid var(--line); padding-top: 26px; }
 .pending strong { color: #dddddf; font-weight: 550; font-size: 16px; }
 .pending > span { margin-left: auto; white-space: nowrap; }
+@media (min-width: 1110px) {
+  /* 七组作品排成两行，第一行三组，第二行四组。 */
+  #projects[data-layout="grid"] { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #projects[data-layout="grid"] .project { grid-column: span 3; }
+  #projects[data-layout="grid"]:not(:has(> [hidden])) .project:nth-child(-n+3) { grid-column: span 4; }
+}
 #projects[data-layout="list"] { grid-template-columns: 1fr; gap: 0; }
 [data-layout="list"] .project, [data-layout="list"] .pending { border-top: 1px solid var(--line); padding: 18px 0; }
 [data-layout="list"] .project-open { display: flex; align-items: center; gap: 26px; }
@@ -312,8 +321,10 @@ dialog::backdrop { background: #050608d9; backdrop-filter: blur(10px); }
 #video-error { position: absolute; inset: 45% 0 auto; text-align: center; }
 .detail-info { padding: 24px 30px 30px; }
 .detail-head { justify-content: space-between; gap: 18px; }
-.detail-actions { gap: 12px; flex-shrink: 0; }
+.detail-actions { gap: 12px; flex-shrink: 0; flex-wrap: wrap; }
 .detail-actions .button { height: 40px; font-size: 14px; padding: 0 15px; gap: 6px; }
+#chapters { width: 114px; cursor: pointer; font-family: inherit; }
+#chapters option { background: var(--surface); color: white; }
 #detail-subject:not(:empty) { display: block; color: #dedfe4; font-size: 15px; font-weight: 500; letter-spacing: 0; margin-top: 6px; }
 #description, #about p { margin-top: 14px; color: #cdced3; font-size: 15px; line-height: 1.9; }
 #album { width: 100%; height: 100%; max-height: 100dvh; max-width: 100vw; background: #090a0c; border: none; border-radius: 0; }
