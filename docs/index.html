@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e10">
+  <title>山东大学计算机图形学优秀作品展 · CG Gallery</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <meta name="description" content="山东大学计算机图形学课程优秀大作业展。观看萤火群岛、织境、Orbital EVA 等学生项目的实机演示，浏览作品截图与公开代码。">
+  <link rel="preload" href="images/islands/06.webp" as="image">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="projects.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body id="home">
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <div class="identity">
+        <a href="#home" class="brand" aria-label="CG Gallery 首页">
+          <span class="cube" aria-hidden="true"><span></span></span>
+          <span class="wordmark">CG Gallery</span>
+        </a>
+        <div class="course-info">
+          <p class="brand-title">山东大学 · 计算机图形学优秀作品展</p>
+          <p class="staff">授课教师 <a href="https://irc.cs.sdu.edu.cn/~lulin/index.html" target="_blank" rel="noopener noreferrer" title="访问吕琳教授主页">吕琳教授<i class="icon external-icon" aria-hidden="true"></i></a><span>助教</span>张宋扬　李少栋</p>
+        </div>
+      </div>
+      <button type="button" class="icon-button menu-button" aria-label="导航菜单" aria-expanded="false" aria-controls="nav">
+        <i class="icon menu-icon" aria-hidden="true"></i>
+      </button>
+      <nav id="nav" aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#works">作品一览</a>
+        <button type="button" id="about-button">关于展览</button>
+        <details class="repositories">
+          <summary><i class="icon github-icon" aria-hidden="true"></i>项目仓库<i class="icon down-icon" aria-hidden="true"></i></summary>
+          <div id="repository-list"></div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="feature" aria-labelledby="feature-title">
+      <div class="atmosphere"></div>
+      <button type="button" class="feature-image" aria-label="放大查看萤火群岛实机截图">
+        <img src="images/islands/06.webp" alt="月瀑王都，瀑布从城堡下方流向云海" fetchpriority="high">
+      </button>
+      <div class="wrap feature-inner">
+        <div class="feature-copy">
+          <div class="award-line">
+            <strong><i class="icon trophy-icon" aria-hidden="true"></i>最佳作品</strong>
+            <span>第 4 组</span><span id="featured-members"></span>
+          </div>
+          <h1 id="feature-title">萤火群岛</h1>
+          <p class="feature-english" lang="en">Firefly Islands</p>
+          <p class="intro">在云海之上塑造浮岛，引水成瀑，搭桥建城。<br>切换到第一人称，走进你亲手建造的小镇。</p>
+          <div class="feature-actions">
+            <button type="button" id="feature-play" class="button primary"><i class="icon play-icon" aria-hidden="true"></i>观看演示</button>
+            <a id="feature-repo" class="button secondary" target="_blank" rel="noopener noreferrer"><i class="icon github-icon" aria-hidden="true"></i>GitHub<i class="icon external-icon" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="scene-picker" role="group" aria-label="切换萤火群岛场景">
+          <div id="scenes"></div>
+          <button id="all-scenes" type="button" class="all-scenes" aria-label="浏览萤火群岛全部截图" title="浏览全部截图">
+            <i class="icon album-icon" aria-hidden="true"></i><span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap collection" id="works" aria-labelledby="collection-title">
+      <div class="toolbar">
+        <h2 id="collection-title">作品一览</h2>
+        <div id="categories" role="group" aria-label="按作品类型筛选"></div>
+        <div class="layouts" role="group" aria-label="展示方式">
+          <button type="button" class="icon-button" aria-label="网格视图" title="网格视图" aria-pressed="true" data-layout="grid"><i class="icon grid-icon" aria-hidden="true"></i></button>
+          <button type="button" class="icon-button" aria-label="列表视图" title="列表视图" aria-pressed="false" data-layout="list"><i class="icon list-icon" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div id="projects" data-layout="grid"></div>
+    </section>
+    <section class="wrap invitation" aria-labelledby="invitation-title">
+      <img src="images/islands/25.webp" alt="萤火群岛中从飞艇上俯瞰小镇的第一人称视角" loading="lazy">
+      <div>
+        <h2 id="invitation-title">下一件作品，你想做什么？</h2>
+        <p>怎样让雨滴沿着玻璃滑落，让风吹过整片麦田？欢迎来到山东大学《计算机图形学》课堂，选一个让你着迷的画面，用代码把它做出来。</p>
+        <p>想和吕琳教授一起研究图形学？欢迎带着问题、草图或自己的作品，来聊聊加入课题组的想法。</p>
+        <a class="text-link" href="https://irc.cs.sdu.edu.cn/~lulin/index.html" target="_blank" rel="noopener noreferrer">访问吕琳教授主页<i class="icon external-icon" aria-hidden="true"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>山东大学 · 计算机图形学优秀作品展</span>
+    <a href="#home">回到顶部<i class="icon up-icon" aria-hidden="true"></i></a>
+  </footer>
+
+  <template id="project-card">
+    <article class="project">
+      <button type="button" class="project-open">
+        <span class="poster">
+          <img alt="" loading="lazy">
+          <span class="duration"><i class="icon play-icon" aria-hidden="true"></i><span></span></span>
+        </span>
+        <span class="project-text">
+          <strong></strong>
+          <span class="topic"></span>
+          <span class="project-meta"><span class="group"></span><span class="members"></span></span>
+        </span>
+      </button>
+      <button type="button" class="card-photos"><i class="icon album-icon" aria-hidden="true"></i><span></span></button>
+    </article>
+  </template>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="player-shell">
+      <button class="icon-button close-button" type="button" aria-label="关闭作品" autofocus><i class="icon close-icon" aria-hidden="true"></i></button>
+      <video id="player" controls playsinline preload="none"></video>
+      <p id="video-error" hidden>视频加载失败，请检查连接后重试。</p>
+    </div>
+    <div class="detail-info">
+      <div class="detail-head">
+        <div>
+          <h2 id="detail-title"><span id="detail-name"></span><span id="detail-subject"></span></h2>
+          <p class="project-meta"><span class="group"></span><span class="members"></span></p>
+        </div>
+        <div class="detail-actions">
+          <button type="button" id="detail-photos" class="button secondary"><i class="icon album-icon" aria-hidden="true"></i>实机图集</button>
+          <a id="detail-repo" class="button secondary" target="_blank" rel="noopener noreferrer"><i class="icon github-icon" aria-hidden="true"></i>GitHub<i class="icon external-icon" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <p id="description"></p>
+    </div>
+  </dialog>
+
+  <dialog id="album" aria-labelledby="album-title">
+    <header class="album-head">
+      <h2 id="album-title"></h2>
+      <button class="icon-button close-button" type="button" aria-label="关闭图集" autofocus><i class="icon close-icon" aria-hidden="true"></i></button>
+    </header>
+    <figure>
+      <img id="album-image" alt="" draggable="false">
+      <div id="photo-strip" role="group" aria-label="选择截图"></div>
+      <figcaption aria-live="polite">
+        <button type="button" id="prev-photo" aria-label="上一张" class="icon-button"><i class="icon left-icon" aria-hidden="true"></i></button>
+        <span id="photo-name"></span>
+        <span id="photo-index"></span>
+        <button type="button" id="next-photo" aria-label="下一张" class="icon-button"><i class="icon right-icon" aria-hidden="true"></i></button>
+      </figcaption>
+    </figure>
+  </dialog>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <button class="icon-button close-button" type="button" aria-label="关闭关于展览" autofocus><i class="icon close-icon" aria-hidden="true"></i></button>
+    <div class="brand"><span class="cube" aria-hidden="true"><span></span></span><span class="wordmark">CG Gallery</span></div>
+    <h2 id="about-title">山东大学计算机图形学优秀作品展</h2>
+    <p>布料落下时，褶皱会在哪里形成？猫走上台阶时，脚掌该落在哪里？这次展览收录了七组同学的期末大作业。第 4 组的《萤火群岛》获助教评选的最佳作品。</p>
+    <p>授课教师　<a class="text-link" href="https://irc.cs.sdu.edu.cn/~lulin/index.html" target="_blank" rel="noopener noreferrer">吕琳教授<i class="icon external-icon" aria-hidden="true"></i></a><br>课程助教　张宋扬　李少栋</p>
+    <p class="credit">演示视频与截图由各项目小组提供，作品版权归原作者所有。</p>
+  </dialog>
+</body>
+</html>
