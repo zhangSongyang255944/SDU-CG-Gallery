@@ -64,6 +64,7 @@ const projects = [
     members: ['朱伟鹏', '范新明', '李英杰'],
     category: '游戏设计',
     description: '在停电 219 天的轨道站，玩家要把一束光送过三间舱室。走近镜架调整反射方向，切到俯视追踪分光路径，再借棱镜把蓝光送进远处的日晷。光路既决定玩家眼前看到的光束，也直接控制桥面、闸板和水泵。主线复明后，星环观测站还有一条藏在焦点之外的回信。',
+    repo: 'https://github.com/taimingzhu49-debug/-',
     poster: 'images/dawn-1.webp',
     duration: '03:27',
     photos: [
